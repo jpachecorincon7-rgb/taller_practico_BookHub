@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BookHub | Librería digital colombiana de libros impresos</title>
+  <meta name="description" content="BookHub es la librería digital colombiana donde encuentras libros impresos de todos los géneros y áreas del conocimiento, con envíos a todo el país y precios en pesos colombianos.">
+  <meta name="theme-color" content="#2F4B3F">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- ENCABEZADO -->
+  <header class="site-header" id="encabezado-principal">
+    <div class="container header-container">
+
+      <a class="brand-logo" href="index.html" aria-label="BookHub, ir al inicio">
+        <svg class="brand-logo-icon" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect x="3" y="4" width="11" height="24" rx="2" fill="currentColor"></rect>
+          <rect x="18" y="4" width="11" height="24" rx="2" fill="currentColor" opacity="0.6"></rect>
+        </svg>
+        <span class="brand-logo-text">BookHub</span>
+      </a>
+
+      <nav class="main-nav" id="navegacion-principal" aria-label="Navegación principal">
+        <ul class="main-nav-list">
+          <li><a class="main-nav-link" href="#categorias">Categorías</a></li>
+          <li><a class="main-nav-link" href="#destacados">Destacados</a></li>
+          <li><a class="main-nav-link" href="#novedades">Novedades</a></li>
+          <li><a class="main-nav-link" href="#campana">Campaña</a></li>
+          <li><a class="main-nav-link" href="#suscripcion">Suscripción</a></li>
+          <li><a class="main-nav-link" href="#envios-pagos">Envíos y pagos</a></li>
+          <li class="main-nav-item-cta">
+            <a class="button button-primary main-nav-cta" href="catalogo.html">Explorar catálogo</a>
+          </li>
+        </ul>
+      </nav>
+
+      <form class="search-form header-search" id="formulario-busqueda-encabezado"
+            action="catalogo.html" method="get" role="search">
+        <label class="visually-hidden" for="campo-busqueda-encabezado">Buscar libros por título, autor o tema</label>
+        <input class="search-input" id="campo-busqueda-encabezado" name="q" type="search"
+               placeholder="Busca por título, autor o tema" autocomplete="off">
+        <button class="button button-primary search-button" type="submit">
+          <span class="visually-hidden">Buscar en el catálogo</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>
+            <path d="M16 16l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </button>
+      </form>
+
+      <div class="header-actions">
+        <a class="header-action-link" id="enlace-cuenta" href="cuenta.html">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"></circle>
+            <path d="M4 21c0-4 4-6 8-6s8 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <span class="header-action-text">Iniciar sesión</span>
+        </a>
+        <a class="header-action-link" id="enlace-carrito" href="catalogo.html#carrito-compras">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M3 4h3l2.5 11h10l2-8H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="10" cy="20" r="1.5" fill="currentColor"></circle>
+            <circle cx="17" cy="20" r="1.5" fill="currentColor"></circle>
+          </svg>
+          <span class="header-action-text">Carrito</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+
+    <!-- HERO -->
+    <section class="hero-section" id="inicio" aria-labelledby="titulo-hero">
+      <div class="container hero-container">
+        <div class="hero-content">
+          <p class="eyebrow">Librería digital colombiana</p>
+          <h1 class="hero-title" id="titulo-hero">Tu próxima lectura te está esperando</h1>
+          <p class="hero-subtitle">
+            Libros impresos de todos los géneros y áreas del conocimiento, con precios en pesos colombianos y envíos a todo el país.
+          </p>
+
+          <form class="search-form hero-search" id="formulario-busqueda-hero"
+                action="catalogo.html" method="get" role="search">
+            <label class="hero-search-label" for="campo-busqueda-hero">¿Qué te gustaría leer hoy?</label>
+            <div class="hero-search-group">
+              <input class="search-input" id="campo-busqueda-hero" name="q" type="search"
+                     placeholder="Escribe un título, autor o tema" autocomplete="off">
+              <button class="button button-primary" type="submit">Buscar libros</button>
+            </div>
+          </form>
+
+          <div class="hero-actions">
+            <a class="button button-secondary" href="catalogo.html">Explorar el catálogo completo</a>
+            <a class="button button-text" href="#destacados">Ver libros destacados</a>
+          </div>
+        </div>
+
+        <div class="hero-covers">
+          <img class="hero-cover hero-cover-one"
+               src="https://placehold.co/260x390/2F4B3F/FAF5EC?text=Portada+1"
+               alt="Portada de ejemplo de un libro de novela" width="260" height="390">
+          <img class="hero-cover hero-cover-two"
+               src="https://placehold.co/260x390/B04A24/FAF5EC?text=Portada+2"
+               alt="Portada de ejemplo de un libro de ensayo" width="260" height="390">
+          <img class="hero-cover hero-cover-three"
+               src="https://placehold.co/260x390/E0A526/2B2A28?text=Portada+3"
+               alt="Portada de ejemplo de un libro técnico" width="260" height="390">
+        </div>
+      </div>
+    </section>
+
+    <!-- TU PRÓXIMA LECTURA COMIENZA AQUÍ (beneficios) -->
+    <section class="benefits-section" id="beneficios" aria-labelledby="titulo-beneficios">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title" id="titulo-beneficios">Tu próxima lectura comienza aquí</h2>
+          <p class="section-description">Cuidamos cada detalle para que comprar y leer sea fácil.</p>
+        </header>
+
+        <ul class="benefits-list">
+          <li class="benefit-item">
+            <img class="benefit-icon" src="https://placehold.co/56x56/EFE6D5/2F4B3F?text=E" alt="" width="56" height="56">
+            <h3 class="benefit-title">Envíos a toda Colombia</h3>
+            <p class="benefit-text">Recibe tus libros en la puerta de tu casa, en ciudades y municipios.</p>
+          </li>
+          <li class="benefit-item">
+            <img class="benefit-icon" src="https://placehold.co/56x56/EFE6D5/2F4B3F?text=P" alt="" width="56" height="56">
+            <h3 class="benefit-title">Pago seguro</h3>
+            <p class="benefit-text">Paga con PSE, tarjetas, Nequi o contra entrega.</p>
+          </li>
+          <li class="benefit-item">
+            <img class="benefit-icon" src="https://placehold.co/56x56/EFE6D5/2F4B3F?text=D" alt="" width="56" height="56">
+            <h3 class="benefit-title">Devoluciones sencillas</h3>
+            <p class="benefit-text">Tienes 15 días para devolver tu libro si llega con algún defecto.</p>
+          </li>
+          <li class="benefit-item">
+            <img class="benefit-icon" src="https://placehold.co/56x56/EFE6D5/2F4B3F?text=$" alt="" width="56" height="56">
+            <h3 class="benefit-title">Precios en pesos colombianos</h3>
+            <p class="benefit-text">Sin conversiones ni sorpresas: ves el valor final en COP.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CATEGORÍAS -->
+    <section class="genres-section" id="categorias" aria-labelledby="titulo-categorias">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title" id="titulo-categorias">Un libro para cada curiosidad</h2>
+          <p class="section-description">Explora por categoría y encuentra tu próxima lectura.</p>
+        </header>
+
+        <ul class="genres-grid">
+          <li><a class="genre-card genre-card-literature" href="catalogo.html?categoria=literatura">
+            <span class="genre-card-name">Literatura</span>
+            <span class="genre-card-hint">Novela, cuento y poesía</span>
+          </a></li>
+          <li><a class="genre-card genre-card-science-tech" href="catalogo.html?categoria=ciencia-tecnologia">
+            <span class="genre-card-name">Ciencia y tecnología</span>
+            <span class="genre-card-hint">Entiende cómo funciona el mundo</span>
+          </a></li>
+          <li><a class="genre-card genre-card-education" href="catalogo.html?categoria=educacion">
+            <span class="genre-card-name">Educación</span>
+            <span class="genre-card-hint">Para aprender y enseñar</span>
+          </a></li>
+          <li><a class="genre-card genre-card-history" href="catalogo.html?categoria=historia">
+            <span class="genre-card-name">Historia</span>
+            <span class="genre-card-hint">Conoce de dónde venimos</span>
+          </a></li>
+          <li><a class="genre-card genre-card-kids" href="catalogo.html?categoria=infantil-juvenil">
+            <span class="genre-card-name">Infantil y juvenil</span>
+            <span class="genre-card-hint">Para los más curiosos</span>
+          </a></li>
+          <li><a class="genre-card genre-card-personal" href="catalogo.html?categoria=desarrollo-personal">
+            <span class="genre-card-name">Desarrollo personal</span>
+            <span class="genre-card-hint">Hábitos, mente y bienestar</span>
+          </a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- LIBROS DESTACADOS -->
+    <section class="featured-section" id="destacados" aria-labelledby="titulo-destacados">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title" id="titulo-destacados">Libros destacados</h2>
+          <p class="section-description">Una selección de títulos que nuestros lectores están disfrutando ahora.</p>
+        </header>
+
+        <ul class="books-grid" id="lista-libros-destacados">
+          <li class="book-card">
+            <article aria-labelledby="libro-destacado-1">
+              <img class="book-card-cover"
+                   src="https://placehold.co/300x450/2F4B3F/FAF5EC?text=Algoritmos"
+                   alt="Portada del libro Algoritmos para Curiosos" width="300" height="450" loading="lazy">
+              <div class="book-card-body">
+                <span class="badge badge-bestseller">Destacado</span>
+                <h3 class="book-card-title" id="libro-destacado-1">Algoritmos para Curiosos</h3>
+                <p class="book-card-author">Sofía Beltrán</p>
+                <p class="book-card-price">$89.000 <abbr title="pesos colombianos">COP</abbr></p>
+                <a class="button button-primary book-card-button" href="catalogo.html?libro=BH-003">
+                  Ver detalles<span class="visually-hidden"> de Algoritmos para Curiosos</span>
+                </a>
+              </div>
+            </article>
+          </li>
+
+          <li class="book-card">
+            <article aria-labelledby="libro-destacado-2">
+              <img class="book-card-cover"
+                   src="https://placehold.co/300x450/B04A24/FAF5EC?text=Almendros"
+                   alt="Portada del libro La Casa de los Almendros" width="300" height="450" loading="lazy">
+              <div class="book-card-body">
+                <span class="badge badge-bestseller">Más vendido</span>
+                <h3 class="book-card-title" id="libro-destacado-2">La Casa de los Almendros</h3>
+                <p class="book-card-author">Marta Valencia</p>
+                <p class="book-card-price">$54.000 <abbr title="pesos colombianos">COP</abbr></p>
+                <a class="button button-primary book-card-button" href="catalogo.html?libro=BH-001">
+                  Ver detalles<span class="visually-hidden"> de La Casa de los Almendros</span>
+                </a>
+              </div>
+            </article>
+          </li>
+
+          <li class="book-card">
+            <article aria-labelledby="libro-destacado-3">
+              <img class="book-card-cover"
+                   src="https://placehold.co/300x450/E0A526/2B2A28?text=Frailejones"
+                   alt="Portada del libro El Eco de los Frailejones" width="300" height="450" loading="lazy">
+              <div class="book-card-body">
+                <span class="badge badge-offer">Oferta</span>
+                <h3 class="book-card-title" id="libro-destacado-3">El Eco de los Frailejones</h3>
+                <p class="book-card-author">Tomás Arango</p>
+                <p class="book-card-price">$62.000 <abbr title="pesos colombianos">COP</abbr></p>
+                <a class="button button-primary book-card-button" href="catalogo.html?libro=BH-004">
+                  Ver detalles<span class="visually-hidden"> de El Eco de los Frailejones</span>
+                </a>
+              </div>
+            </article>
+          </li>
+
+          <li class="book-card">
+            <article aria-labelledby="libro-destacado-4">
+              <img class="book-card-cover"
+                   src="https://placehold.co/300x450/2B2A28/E0A526?text=Testigos"
+                   alt="Portada del libro Noches sin Testigos" width="300" height="450" loading="lazy">
+              <div class="book-card-body">
+                <span class="badge badge-adult">+18 · Solo mayores de edad</span>
+                <h3 class="book-card-title" id="libro-destacado-4">Noches sin Testigos</h3>
+                <p class="book-card-author">Valeria Cuesta</p>
+                <p class="book-card-price">$58.000 <abbr title="pesos colombianos">COP</abbr></p>
+                <a class="button button-primary book-card-button" href="catalogo.html?libro=BH-005">
+                  Ver detalles<span class="visually-hidden"> de Noches sin Testigos, contenido para mayores de 18 años</span>
+                </a>
+              </div>
+            </article>
+          </li>
+        </ul>
+
+        <p class="section-cta">
+          <a class="button button-secondary" href="catalogo.html">Ver todos los libros del catálogo</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- NOVEDADES -->
+    <section class="new-section" id="novedades" aria-labelledby="titulo-novedades">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title" id="titulo-novedades">Novedades</h2>
+          <p class="section-description">Los títulos que acaban de llegar a nuestras estanterías.</p>
+        </header>
+
+        <ul class="books-grid" id="lista-libros-novedades">
+          <li class="book-card">
+            <article aria-labelledby="libro-novedad-1">
+              <img class="book-card-cover"
+                   src="https://placehold.co/300x450/3E6B4E/FAF5EC?text=Andes"
+                   alt="Portada del libro Historia Mínima de los Andes" width="300" height="450" loading="lazy">
+              <div class="book-card-body">
+                <span class="badge badge-new">Novedad</span>
+                <h3 class="book-card-title" id="libro-novedad-1">Historia Mínima de los Andes</h3>
+                <p class="book-card-author">Ernesto Lozano</p>
+                <p class="book-card-price">$67.000 <abbr title="pesos colombianos">COP</abbr></p>
+                <a class="button button-primary book-card-button" href="catalogo.html?libro=BH-006">
+                  Ver detalles<span class="visually-hidden"> de Historia Mínima de los Andes</span>
+                </a>
+              </div>
+            </article>
+          </li>
+
+          <li class="book-card">
+            <article aria-labelledby="libro-novedad-2">
+              <img class="book-card-cover"
+                   src="https://placehold.co/300x450/E0A526/2B2A28?text=Aprender"
+                   alt="Portada del libro Aprender a Aprender" width="300" height="450" loading="lazy">
+              <div class="book-card-body">
+                <span class="badge badge-new">Novedad</span>
+                <h3 class="book-card-title" id="libro-novedad-2">Aprender a Aprender</h3>
+                <p class="book-card-author">Daniela Ortiz</p>
+                <p class="book-card-price">$52.000 <abbr title="pesos colombianos">COP</abbr></p>
+                <a class="button button-primary book-card-button" href="catalogo.html?libro=BH-007">
+                  Ver detalles<span class="visually-hidden"> de Aprender a Aprender</span>
+                </a>
+              </div>
+            </article>
+          </li>
+
+          <li class="book-card">
+            <article aria-labelledby="libro-novedad-3">
+              <img class="book-card-cover"
+                   src="https://placehold.co/300x450/4A3B63/FAF5EC?text=H%C3%A1bitos"
+                   alt="Portada del libro Hábitos que Sostienen" width="300" height="450" loading="lazy">
+              <div class="book-card-body">
+                <span class="badge badge-new">Novedad</span>
+                <h3 class="book-card-title" id="libro-novedad-3">Hábitos que Sostienen</h3>
+                <p class="book-card-author">Julián Mora</p>
+                <p class="book-card-price">$48.000 <abbr title="pesos colombianos">COP</abbr></p>
+                <a class="button button-primary book-card-button" href="catalogo.html?libro=BH-008">
+                  Ver detalles<span class="visually-hidden"> de Hábitos que Sostienen</span>
+                </a>
+              </div>
+            </article>
+          </li>
+
+          <li class="book-card">
+            <article aria-labelledby="libro-novedad-4">
+              <img class="book-card-cover"
+                   src="https://placehold.co/300x450/F3C9A5/2B2A28?text=Drag%C3%B3n"
+                   alt="Portada del libro El Dragón de Papel" width="300" height="450" loading="lazy">
+              <div class="book-card-body">
+                <span class="badge badge-new">Novedad</span>
+                <h3 class="book-card-title" id="libro-novedad-4">El Dragón de Papel</h3>
+                <p class="book-card-author">Paula Herrera</p>
+                <p class="book-card-price">$39.000 <abbr title="pesos colombianos">COP</abbr></p>
+                <a class="button button-primary book-card-button" href="catalogo.html?libro=BH-009">
+                  Ver detalles<span class="visually-hidden"> de El Dragón de Papel</span>
+                </a>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CAMPAÑA -->
+    <section class="campaign-section" id="campana" aria-labelledby="titulo-campana">
+      <div class="container campaign-container">
+        <div class="campaign-content">
+          <p class="eyebrow eyebrow-light">Campaña de temporada</p>
+          <h2 class="campaign-title" id="titulo-campana">Lee más, paga menos: hasta 25 % de descuento</h2>
+          <p class="campaign-text">
+            Aprovecha precios especiales en títulos seleccionados de literatura, ciencia y tecnología.
+            Válido hasta el 31 de diciembre de 2026 o hasta agotar existencias.
+          </p>
+          <a class="button button-accent" href="catalogo.html?oferta=true">Ver libros en oferta</a>
+        </div>
+        <img class="campaign-image"
+             src="https://placehold.co/480x320/EFE6D5/2F4B3F?text=Campa%C3%B1a+BookHub"
+             alt="Imagen de ejemplo de la campaña de descuentos de BookHub" width="480" height="320" loading="lazy">
+      </div>
+    </section>
+
+    <!-- SUSCRIPCIÓN (validación nativa de HTML5, sin JavaScript) -->
+    <section class="subscription-section" id="suscripcion" aria-labelledby="titulo-suscripcion">
+      <div class="container subscription-container">
+        <div class="subscription-content">
+          <h2 class="section-title" id="titulo-suscripcion">Únete a la comunidad de lectores</h2>
+          <p class="section-description">
+            Suscríbete y recibe novedades, recomendaciones y un cupón de bienvenida para tu primera compra.
+          </p>
+        </div>
+
+        <form class="subscription-form" id="formulario-suscripcion" method="get" action="#suscripcion-confirmada">
+          <div class="form-field">
+            <label class="form-label" for="suscripcion-nombre">Nombre</label>
+            <input class="form-input" id="suscripcion-nombre" name="nombre" type="text"
+                   autocomplete="name" required minlength="2" maxlength="60"
+                   aria-describedby="error-suscripcion-nombre">
+            <p class="form-error" id="error-suscripcion-nombre">Escribe tu nombre (mínimo 2 caracteres).</p>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="suscripcion-correo">Correo electrónico</label>
+            <input class="form-input" id="suscripcion-correo" name="correo" type="email"
+                   autocomplete="email" required pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}"
+                   title="Escribe un correo válido. Ejemplo: nombre@correo.com"
+                   aria-describedby="error-suscripcion-correo">
+            <p class="form-error" id="error-suscripcion-correo">Escribe un correo válido. Ejemplo: nombre@correo.com</p>
+          </div>
+
+          <div class="form-field form-field-checkbox">
+            <input class="form-checkbox" id="suscripcion-politicas" name="politicas" type="checkbox"
+                   required aria-describedby="error-suscripcion-politicas">
+            <label class="form-label-checkbox" for="suscripcion-politicas">
+              Acepto recibir correos de BookHub y la
+              <a href="#envios-pagos">política de tratamiento de datos</a>.
+            </label>
+            <p class="form-error" id="error-suscripcion-politicas">Debes aceptar las políticas para poder suscribirte.</p>
+          </div>
+
+          <button class="button button-primary" type="submit">Suscribirme y recibir mi cupón</button>
+
+          <p class="form-message" id="suscripcion-confirmada" role="status">
+            ¡Gracias por suscribirte! Revisa tu correo para recibir tu cupón de bienvenida.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ENVÍOS, PAGOS Y DEVOLUCIONES -->
+    <section class="policies-section" id="envios-pagos" aria-labelledby="titulo-envios-pagos">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title" id="titulo-envios-pagos">Envíos, pagos y devoluciones</h2>
+          <p class="section-description">Todo lo que necesitas saber antes de comprar, claro y sin letra pequeña.</p>
+        </header>
+
+        <div class="policies-grid">
+          <article class="policy-card" aria-labelledby="politica-envios">
+            <h3 class="policy-title" id="politica-envios">Cobertura de envíos</h3>
+            <ul class="policy-list">
+              <li>Ciudades principales: entrega en 2 a 4 días hábiles.</li>
+              <li>Resto del país: entrega en 4 a 8 días hábiles.</li>
+              <li>Envío gratis en compras superiores a $150.000 COP.</li>
+            </ul>
+          </article>
+
+          <article class="policy-card" aria-labelledby="politica-pagos">
+            <h3 class="policy-title" id="politica-pagos">Métodos de pago</h3>
+            <ul class="policy-list">
+              <li>PSE y tarjetas débito o crédito.</li>
+              <li>Nequi y Daviplata.</li>
+              <li>Pago contra entrega en ciudades habilitadas.</li>
+            </ul>
+          </article>
+
+          <article class="policy-card" aria-labelledby="politica-devoluciones">
+            <h3 class="policy-title" id="politica-devoluciones">Política de devoluciones</h3>
+            <ul class="policy-list">
+              <li>15 días calendario desde la recepción del pedido.</li>
+              <li>El libro debe estar sin uso y en su empaque original.</li>
+              <li>Reembolso por el mismo medio de pago.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEÑAS DE LECTORES -->
+    <section class="testimonials-section" id="testimonios" aria-labelledby="titulo-testimonios">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title" id="titulo-testimonios">Reseñas de nuestros lectores</h2>
+          <p class="section-description">Reseñas de ejemplo para ilustrar el diseño.</p>
+        </header>
+
+        <ul class="testimonials-list">
+          <li>
+            <figure class="testimonial-card">
+              <blockquote class="testimonial-quote">
+                <p>Encontré el libro técnico que buscaba para mi carrera y llegó en tres días.</p>
+              </blockquote>
+              <figcaption class="testimonial-author">
+                <img class="testimonial-photo" src="https://placehold.co/56x56/EFE6D5/2F4B3F?text=L"
+                     alt="Foto de ejemplo de Laura, estudiante" width="56" height="56" loading="lazy">
+                <span><strong>Laura M.</strong><br>Estudiante de ingeniería</span>
+              </figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="testimonial-card">
+              <blockquote class="testimonial-quote">
+                <p>Los precios en pesos y el pago por PSE hacen que comprar sea muy fácil y seguro.</p>
+              </blockquote>
+              <figcaption class="testimonial-author">
+                <img class="testimonial-photo" src="https://placehold.co/56x56/EFE6D5/B04A24?text=C"
+                     alt="Foto de ejemplo de Carlos, contador" width="56" height="56" loading="lazy">
+                <span><strong>Carlos R.</strong><br>Contador público</span>
+              </figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="testimonial-card">
+              <blockquote class="testimonial-quote">
+                <p>Me encanta poder guardar mis favoritos y ver mi historial de lecturas en un solo lugar.</p>
+              </blockquote>
+              <figcaption class="testimonial-author">
+                <img class="testimonial-photo" src="https://placehold.co/56x56/EFE6D5/E0A526?text=A"
+                     alt="Foto de ejemplo de Ana, docente" width="56" height="56" loading="lazy">
+                <span><strong>Ana P.</strong><br>Docente de secundaria</span>
+              </figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="site-footer" id="pie-de-pagina">
+    <div class="container footer-container">
+
+      <section class="footer-column" aria-labelledby="footer-marca">
+        <h2 class="footer-title" id="footer-marca">BookHub</h2>
+        <p class="footer-text">Librería digital colombiana de libros impresos para todos los lectores.</p>
+      </section>
+
+      <nav class="footer-column" aria-labelledby="footer-explorar">
+        <h2 class="footer-title" id="footer-explorar">Explorar</h2>
+        <ul class="footer-list">
+          <li><a class="footer-link" href="catalogo.html">Catálogo completo</a></li>
+          <li><a class="footer-link" href="#categorias">Categorías</a></li>
+          <li><a class="footer-link" href="#destacados">Libros destacados</a></li>
+          <li><a class="footer-link" href="#novedades">Novedades</a></li>
+          <li><a class="footer-link" href="#campana">Campaña vigente</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-column" aria-labelledby="footer-cuenta">
+        <h2 class="footer-title" id="footer-cuenta">Mi cuenta</h2>
+        <ul class="footer-list">
+          <li><a class="footer-link" href="cuenta.html">Iniciar sesión o registrarme</a></li>
+          <li><a class="footer-link" href="cuenta.html#favoritos">Mis favoritos</a></li>
+          <li><a class="footer-link" href="cuenta.html#historial">Mi historial de compras</a></li>
+          <li><a class="footer-link" href="cuenta.html#configuracion">Configuración</a></li>
+        </ul>
+      </nav>
+
+      <section class="footer-column" aria-labelledby="footer-contacto">
+        <h2 class="footer-title" id="footer-contacto">Contacto</h2>
+        <address class="footer-address">
+          <a class="footer-link" href="mailto:hola@bookhub.example">hola@bookhub.example</a><br>
+          Colombia
+        </address>
+        <ul class="footer-list footer-social">
+          <li><a class="footer-link" href="#" aria-label="BookHub en Instagram">Instagram</a></li>
+          <li><a class="footer-link" href="#" aria-label="BookHub en Facebook">Facebook</a></li>
+        </ul>
+      </section>
+
+    </div>
+
+    <div class="container footer-bottom">
+      <p class="footer-notice">
+        Aviso: los libros con clasificación +18 solo pueden ser consultados y comprados por personas mayores de edad.
+      </p>
+      <p class="footer-copyright">© 2026 BookHub. Proyecto de demostración con datos de ejemplo.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
