@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo de libros | BookHub</title>
+  <meta name="description" content="Explora el catálogo completo de BookHub: libros impresos con precios en pesos colombianos, stock disponible y datos de autor, editorial e ISBN.">
+  <meta name="theme-color" content="#2F4B3F">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- ENCABEZADO (mismo que index.html; los enlaces internos apuntan a la portada) -->
+  <header class="site-header" id="encabezado-principal">
+    <div class="container header-container">
+
+      <a class="brand-logo" href="index.html" aria-label="BookHub, ir al inicio">
+        <svg class="brand-logo-icon" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect x="3" y="4" width="11" height="24" rx="2" fill="currentColor"></rect>
+          <rect x="18" y="4" width="11" height="24" rx="2" fill="currentColor" opacity="0.6"></rect>
+        </svg>
+        <span class="brand-logo-text">BookHub</span>
+      </a>
+
+      <nav class="main-nav" id="navegacion-principal" aria-label="Navegación principal">
+        <ul class="main-nav-list">
+          <li><a class="main-nav-link" href="index.html#categorias">Categorías</a></li>
+          <li><a class="main-nav-link" href="index.html#destacados">Destacados</a></li>
+          <li><a class="main-nav-link" href="index.html#novedades">Novedades</a></li>
+          <li><a class="main-nav-link" href="index.html#campana">Campaña</a></li>
+          <li><a class="main-nav-link" href="index.html#suscripcion">Suscripción</a></li>
+          <li><a class="main-nav-link" href="index.html#envios-pagos">Envíos y pagos</a></li>
+          <li class="main-nav-item-cta">
+            <a class="button button-primary main-nav-cta" href="catalogo.html" aria-current="page">Explorar catálogo</a>
+          </li>
+        </ul>
+      </nav>
+
+      <form class="search-form header-search" id="formulario-busqueda-encabezado"
+            action="catalogo.html" method="get" role="search">
+        <label class="visually-hidden" for="campo-busqueda-encabezado">Buscar libros por título, autor o tema</label>
+        <input class="search-input" id="campo-busqueda-encabezado" name="q" type="search"
+               placeholder="Busca por título, autor o tema" autocomplete="off">
+        <button class="button button-primary search-button" type="submit">
+          <span class="visually-hidden">Buscar en el catálogo</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>
+            <path d="M16 16l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </button>
+      </form>
+
+      <div class="header-actions">
+        <a class="header-action-link" id="enlace-cuenta" href="cuenta.html">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"></circle>
+            <path d="M4 21c0-4 4-6 8-6s8 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <span class="header-action-text">Iniciar sesión</span>
+        </a>
+        <a class="header-action-link" id="enlace-carrito" href="catalogo.html#carrito-compras">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M3 4h3l2.5 11h10l2-8H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="10" cy="20" r="1.5" fill="currentColor"></circle>
+            <circle cx="17" cy="20" r="1.5" fill="currentColor"></circle>
+          </svg>
+          <span class="header-action-text">Carrito</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+
+    <!-- CATÁLOGO -->
+    <section class="catalog-section" id="catalogo" aria-labelledby="titulo-catalogo">
+      <div class="container">
+        <header class="section-header catalog-header-bar">
+          <div class="catalog-header-text">
+            <h1 class="section-title" id="titulo-catalogo">Catálogo de libros</h1>
+            <p class="section-description">Todos los títulos de BookHub, con precio en pesos colombianos y su disponibilidad actual.</p>
+          </div>
+          <button type="button" class="button button-primary" id="boton-agregar-libro">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Agregar libro</span>
+          </button>
+        </header>
+
+        <!-- INDICADORES KPI -->
+        <section class="kpi-section" aria-label="Indicadores del inventario">
+          <ul class="kpi-grid">
+            <li>
+              <article class="kpi-card kpi-card-books">
+                <span class="kpi-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5z"></path><path d="M4 20.5A2.5 2.5 0 0 0 6.5 22H20v-4"></path></svg>
+                </span>
+                <div class="kpi-content">
+                  <h2 class="kpi-title">Libros registrados</h2>
+                  <p class="kpi-value" data-kpi="libros-registrados">0</p>
+                  <p class="kpi-description">Títulos en el catálogo</p>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="kpi-card kpi-card-low">
+                <span class="kpi-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
+                </span>
+                <div class="kpi-content">
+                  <h2 class="kpi-title">Inventario bajo</h2>
+                  <p class="kpi-value" data-kpi="inventario-bajo">0</p>
+                  <p class="kpi-description">Existencias &le; stock mínimo</p>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="kpi-card kpi-card-worth">
+                <span class="kpi-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M14.8 9.2c-.4-.8-1.4-1.2-2.8-1.2-1.7 0-2.8.8-2.8 2 0 3 5.6 1.2 5.6 4.2 0 1.2-1.1 2-2.8 2-1.4 0-2.5-.5-3-1.4"></path><path d="M12 6v2"></path><path d="M12 16v2"></path></svg>
+                </span>
+                <div class="kpi-content">
+                  <h2 class="kpi-title">Valor del inventario</h2>
+                  <p class="kpi-value" data-kpi="valor-inventario">$0 <abbr title="pesos colombianos">COP</abbr></p>
+                  <p class="kpi-description">Total valorizado del stock</p>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </section>
+
+        <!-- GRÁFICO ESTADÍSTICO DE CATEGORÍAS -->
+        <section class="chart-section" aria-labelledby="titulo-grafico">
+          <div class="chart-card">
+            <header class="chart-header">
+              <h2 class="chart-title" id="titulo-grafico">Cantidad de libros por categoría</h2>
+              <p class="chart-description">Distribución en tiempo real del inventario actual</p>
+            </header>
+            <div class="chart-canvas-wrapper">
+              <canvas id="grafico-categorias" aria-label="Gráfico de barras que muestra la cantidad de libros por categoría" role="img"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- CONTROLES DE FILTRADO -->
+        <form class="catalog-filters" id="formulario-filtros" role="search" aria-label="Filtros del catálogo" onsubmit="event.preventDefault();">
+          <div class="filter-field filter-field-search">
+            <label class="filter-label" for="filtro-busqueda">Buscar en catálogo</label>
+            <input class="form-input search-input" id="filtro-busqueda" type="search"
+                   placeholder="Título, autor, editorial o ISBN…" autocomplete="off">
+          </div>
+
+          <div class="filter-field">
+            <label class="filter-label" for="filtro-categoria">Categoría</label>
+            <select class="form-input form-select" id="filtro-categoria">
+              <option value="">Todas las categorías</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label class="filter-label" for="filtro-editorial">Editorial</label>
+            <select class="form-input form-select" id="filtro-editorial">
+              <option value="">Todas las editoriales</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label class="filter-label" for="filtro-estado">Estado de inventario</label>
+            <select class="form-input form-select" id="filtro-estado">
+              <option value="">Todos los estados</option>
+              <option value="Disponible">Disponible</option>
+              <option value="Stock bajo">Stock bajo</option>
+              <option value="Agotado">Agotado</option>
+            </select>
+          </div>
+
+          <div class="filter-field filter-field-actions">
+            <button type="button" class="button button-secondary" id="boton-limpiar-filtros">
+              Limpiar filtros
+            </button>
+          </div>
+        </form>
+
+        <!-- Aparece solo si validarLibros() detecta errores en el dataset -->
+        <div class="catalog-alert" id="aviso-validacion" role="alert" hidden></div>
+
+        <!-- Total de libros y conteo por estado de stock -->
+        <p class="catalog-summary" id="resumen-catalogo" role="status"></p>
+
+        <!-- Las tarjetas las genera js/catalogo.js -->
+        <ul class="catalog-grid" id="lista-catalogo" aria-label="Libros del catálogo"></ul>
+      </div>
+    </section>
+
+    <!-- MODAL FORMULARIO DE LIBRO (CREAR Y EDITAR) -->
+    <dialog class="modal-dialog" id="modal-libro" aria-labelledby="modal-titulo">
+      <div class="modal-content">
+        <header class="modal-header">
+          <h2 class="modal-title" id="modal-titulo">Agregar libro</h2>
+          <button type="button" class="modal-close" id="boton-cerrar-modal" aria-label="Cerrar modal">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </header>
+
+        <form class="modal-form" id="formulario-libro" novalidate>
+          <input type="hidden" id="libro-id" name="id">
+
+          <!-- Aviso de errores generales -->
+          <div class="form-alert" id="alerta-formulario-libro" role="alert" hidden></div>
+
+          <div class="form-grid">
+            <!-- Título -->
+            <div class="form-field form-field-full">
+              <label class="form-label" for="libro-titulo">Título del libro <span class="form-required" aria-hidden="true">*</span></label>
+              <input class="form-input" id="libro-titulo" name="titulo" type="text" required placeholder="Ej.: Cien años de soledad" autocomplete="off">
+              <p class="field-error" id="error-libro-titulo" aria-live="polite"></p>
+            </div>
+
+            <!-- Autor -->
+            <div class="form-field">
+              <label class="form-label" for="libro-autor">Autor <span class="form-required" aria-hidden="true">*</span></label>
+              <input class="form-input" id="libro-autor" name="autor" type="text" required placeholder="Ej.: Gabriel García Márquez" autocomplete="off">
+              <p class="field-error" id="error-libro-autor" aria-live="polite"></p>
+            </div>
+
+            <!-- Editorial -->
+            <div class="form-field">
+              <label class="form-label" for="libro-editorial">Editorial <span class="form-required" aria-hidden="true">*</span></label>
+              <input class="form-input" id="libro-editorial" name="editorial" type="text" required placeholder="Ej.: Random House" autocomplete="off">
+              <p class="field-error" id="error-libro-editorial" aria-live="polite"></p>
+            </div>
+
+            <!-- Categoría -->
+            <div class="form-field">
+              <label class="form-label" for="libro-categoria">Categoría <span class="form-required" aria-hidden="true">*</span></label>
+              <select class="form-input form-select" id="libro-categoria" name="categoria" required>
+                <option value="">Selecciona una categoría</option>
+              </select>
+              <p class="field-error" id="error-libro-categoria" aria-live="polite"></p>
+            </div>
+
+            <!-- Año de publicación -->
+            <div class="form-field">
+              <label class="form-label" for="libro-anio">Año de publicación <span class="form-required" aria-hidden="true">*</span></label>
+              <input class="form-input" id="libro-anio" name="anioPublicacion" type="number" min="1450" max="2026" required placeholder="Ej.: 1967">
+              <p class="field-error" id="error-libro-anio" aria-live="polite"></p>
+            </div>
+
+            <!-- ISBN -->
+            <div class="form-field">
+              <label class="form-label" for="libro-isbn">ISBN (13 dígitos) <span class="form-required" aria-hidden="true">*</span></label>
+              <input class="form-input" id="libro-isbn" name="isbn" type="text" maxlength="13" required placeholder="Ej.: 9789584242181">
+              <p class="field-error" id="error-libro-isbn" aria-live="polite"></p>
+            </div>
+
+            <!-- Precio en COP -->
+            <div class="form-field">
+              <label class="form-label" for="libro-precio">Precio en COP ($) <span class="form-required" aria-hidden="true">*</span></label>
+              <input class="form-input" id="libro-precio" name="precio" type="number" min="1" step="1" required placeholder="Ej.: 55000">
+              <p class="field-error" id="error-libro-precio" aria-live="polite"></p>
+            </div>
+
+            <!-- Stock disponible -->
+            <div class="form-field">
+              <label class="form-label" for="libro-stock">Stock disponible <span class="form-required" aria-hidden="true">*</span></label>
+              <input class="form-input" id="libro-stock" name="stock" type="number" min="0" step="1" required placeholder="Ej.: 15">
+              <p class="field-error" id="error-libro-stock" aria-live="polite"></p>
+            </div>
+
+            <!-- Stock mínimo -->
+            <div class="form-field">
+              <label class="form-label" for="libro-stock-minimo">Stock mínimo <span class="form-required" aria-hidden="true">*</span></label>
+              <input class="form-input" id="libro-stock-minimo" name="stockMinimo" type="number" min="0" step="1" required placeholder="Ej.: 5">
+              <p class="field-error" id="error-libro-stock-minimo" aria-live="polite"></p>
+            </div>
+
+            <!-- Código interno (opcional) -->
+            <div class="form-field">
+              <label class="form-label" for="libro-codigo">Código (LIB + 3 dígitos)</label>
+              <input class="form-input" id="libro-codigo" name="codigo" type="text" maxlength="6" placeholder="Auto si se deja vacío">
+              <p class="field-error" id="error-libro-codigo" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="button button-secondary" id="boton-cancelar-modal">Cancelar</button>
+            <button type="submit" class="button button-primary" id="boton-guardar-libro">Guardar libro</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+  </main>
+
+  <!-- PIE DE PÁGINA (mismo que index.html; los enlaces internos apuntan a la portada) -->
+  <footer class="site-footer" id="pie-de-pagina">
+    <div class="container footer-container">
+
+      <section class="footer-column" aria-labelledby="footer-marca">
+        <h2 class="footer-title" id="footer-marca">BookHub</h2>
+        <p class="footer-text">Librería digital colombiana de libros impresos para todos los lectores.</p>
+      </section>
+
+      <nav class="footer-column" aria-labelledby="footer-explorar">
+        <h2 class="footer-title" id="footer-explorar">Explorar</h2>
+        <ul class="footer-list">
+          <li><a class="footer-link" href="catalogo.html">Catálogo completo</a></li>
+          <li><a class="footer-link" href="index.html#categorias">Categorías</a></li>
+          <li><a class="footer-link" href="index.html#destacados">Libros destacados</a></li>
+          <li><a class="footer-link" href="index.html#novedades">Novedades</a></li>
+          <li><a class="footer-link" href="index.html#campana">Campaña vigente</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-column" aria-labelledby="footer-cuenta">
+        <h2 class="footer-title" id="footer-cuenta">Mi cuenta</h2>
+        <ul class="footer-list">
+          <li><a class="footer-link" href="cuenta.html">Iniciar sesión o registrarme</a></li>
+          <li><a class="footer-link" href="cuenta.html#favoritos">Mis favoritos</a></li>
+          <li><a class="footer-link" href="cuenta.html#historial">Mi historial de compras</a></li>
+          <li><a class="footer-link" href="cuenta.html#configuracion">Configuración</a></li>
+        </ul>
+      </nav>
+
+      <section class="footer-column" aria-labelledby="footer-contacto">
+        <h2 class="footer-title" id="footer-contacto">Contacto</h2>
+        <address class="footer-address">
+          <a class="footer-link" href="mailto:hola@bookhub.example">hola@bookhub.example</a><br>
+          Colombia
+        </address>
+        <ul class="footer-list footer-social">
+          <li><a class="footer-link" href="#" aria-label="BookHub en Instagram">Instagram</a></li>
+          <li><a class="footer-link" href="#" aria-label="BookHub en Facebook">Facebook</a></li>
+        </ul>
+      </section>
+
+    </div>
+
+    <div class="container footer-bottom">
+      <p class="footer-notice">
+        Aviso: los libros con clasificación +18 solo pueden ser consultados y comprados por personas mayores de edad.
+      </p>
+      <p class="footer-copyright">© 2026 BookHub. Proyecto de demostración con datos de ejemplo.</p>
+    </div>
+  </footer>
+
+  <!-- Orden de carga: datos → validación → lógica de la aplicación -->
+  <script src="data/libros.js"></script>
+  <script src="js/validacion.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
