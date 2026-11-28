@@ -8,5 +8,4 @@ Este directorio está destinado a almacenar las capturas de pantalla de evidenci
 4. **`04_modal_libro.png`**: Captura del modal abierto (`<dialog id="modal-libro">`) al crear o editar un libro.
 5. **`05_grafico_categorias.png`**: Captura de la sección del gráfico estadístico de barras generado con **Chart.js**.
 
-> [!TIP]
-> En Windows puedes presionar **`Windows + Shift + S`** para recortar cada una de las 5 vistas mencionadas y guardarlas en esta carpeta.
+
