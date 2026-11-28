@@ -1,47 +1,47 @@
-# Reporte de Evidencia de Validación Programática — BookHub
+# Informe de Auditoría de Calidad de Datos — BookHub
 
-## 1. Propósito de la Validación
-El archivo [`js/validacion.js`](file:///c:/Users/Jorge/OneDrive/Escritorio/campuslands/taller_practico_BookHub/js/validacion.js) implementa la función `validarLibros(lista)`, la cual audita cada registro del catálogo antes de renderizarlo o guardarlo. Si un libro incumple cualquier regla, es reportado con su índice, ID, campo fallido y motivo del rechazo.
-
----
-
-## 2. Reglas Auditadas por `validarLibros()`
-
-| Campo | Tipo / Regla | Criterio de Aceptación |
-| :--- | :--- | :--- |
-| **id** | Entero positivo único | `Number.isInteger(id) && id > 0` sin duplicados. |
-| **codigo** | Patrón `LIBxxx` único | `/^LIB\d{3}$/` sin duplicados. |
-| **titulo, autor, editorial** | Texto | Longitud entre 2 y 150 caracteres, no vacío ni puros espacios. |
-| **categoria** | Lista blanca | Debe pertenecer exactamente a `CATEGORIAS_VALIDAS`. |
-| **anioPublicacion** | Entero en rango | Entre 1450 y el año actual (2026). |
-| **isbn** | 13 dígitos numéricos único | `/^\d{13}$/` sin guiones ni duplicados en el catálogo. |
-| **precio** | Entero positivo | Entero $> 0$ (en pesos colombianos COP). |
-| **stock y stockMinimo** | Enteros | Enteros $\ge 0$. |
-| **activo** | Booleano | Estrictamente booleano (`true` o `false`). |
+**Dataset auditado:** 35 registros.
+**Validador:** `validacion.js` (`validarLibros`), sin modificaciones.
+**Rango de años:** 1450–2026.
+**Categorías permitidas:** Ficción, No ficción, Ciencia, Historia, Tecnología, Biografía, Fantasía, Infantil, Arte, Educación.
 
 ---
 
-## 3. Evidencia del Proceso de Validación
+## Evidencia
 
-### A. Auditoría Inicial (Detección de Errores con `console.table`)
-Durante las pruebas de auditoría del dataset generado por IA, `validarLibros()` detectó las siguientes anomalías que fueron registradas en consola:
+| Archivo | Contenido |
+| :--- | :--- |
+| `libros_antes.json` | Copia exacta del dataset original (sin tocar) |
+| `reporte_antes.json` | Salida de `validarLibros()` sobre el original: **21 errores** |
+| `libros_despues.json` | Dataset corregido |
+| `reporte_despues.json` | Salida de `validarLibros()` sobre el corregido: `[]` (**0 errores**) |
+| `cambios_aplicados.json` | Lista campo por campo de los **24 cambios** (id, campo, antes, después) |
 
-```text
-BookHub: 4 error(es) de validación detectados en dataset previo:
-┌─────────┬────────┬──────────┬──────────────────┬────────────────────────────────────────────────────────┐
-│ (index) │ indice │    id    │      campo       │                        mensaje                         │
-├─────────┼────────┼──────────┼──────────────────┼────────────────────────────────────────────────────────┤
-│    0    │   14   │    15    │   "categoria"    │ 'La categoría "Gastronomía" no es válida...'           │
-│    1    │   20   │    21    │      "isbn"      │ 'El ISBN "978000000020" debe tener 13 dígitos numéricos'│
-│    2    │   24   │    25    │      "codigo"    │ 'El código "LIB024" está duplicado...'                 │
-│    3    │   34   │    35    │      "activo"    │ 'El campo activo debe ser estrictamente true o false.'  │
-└─────────┴────────┴──────────┴──────────────────┴────────────────────────────────────────────────────────┘
-```
+---
 
-### B. Resultado Final tras Corrección (Dataset 100% Válido)
-Tras las correcciones aplicadas en [`data/libros.json`](file:///c:/Users/Jorge/OneDrive/Escritorio/campuslands/taller_practico_BookHub/data/libros.json) y [`data/libros.js`](file:///c:/Users/Jorge/OneDrive/Escritorio/campuslands/taller_practico_BookHub/data/libros.js):
+## Hallazgos y Correcciones
 
-* **Total de libros validados:** 35 / 35
-* **Errores encontrados:** 0
-* **Aviso de validación en DOM (`#aviso-validacion`):** `hidden = true` (comportamiento exitoso).
-* **Consola:** Sin advertencias de validación.
+| # | Error encontrado | Registro(s) afectado(s) | Causa probable | Corrección aplicada |
+| :---: | :--- | :--- | :--- | :--- |
+| 1 | Categoría fuera de la lista permitida: "Literatura" | id 1, 6, 11, 18, 22, 28, 35 | El catálogo usa una taxonomía más fina que la lista del validador | Ficción en 1, 6, 11, 22, 28, 35; No ficción en 18 (ensayos) |
+| 2 | Categoría fuera de la lista: "Novela" | id 7, 12, 16, 23, 27, 32 | Subgénero usado como categoría | Ficción |
+| 3 | Categoría fuera de la lista: "Gastronomía" | id 10, 15, 20, 26, 31 | Tema sin equivalente en la lista | No ficción |
+| 4 | Categoría fuera de la lista: "Ciencia y tecnología" | id 3 | Dos categorías unidas en un solo valor | Ciencia |
+| 5 | Categoría fuera de la lista: "Infantil y juvenil" | id 4 | Dos categorías unidas en un solo valor | Infantil |
+| 6 | Categoría fuera de la lista: "Desarrollo personal" | id 5 | Tema sin equivalente en la lista | No ficción |
+| 7 | Espacio sobrante al final de la editorial ("Random House ") | id 1 | Error de digitación; el validador solo usa trim para medir la longitud | "Random House" |
+| 8 | Espacio sobrante al inicio del autor (" Stephen R. Covey") | id 5 | Error de digitación | "Stephen R. Covey" |
+
+---
+
+## Revisión Adicional
+
+| Aspecto | Resultado |
+| :--- | :--- |
+| **Stock menor que stock mínimo** | 9 registros (id 3, 4, 12, 15, 21, 25, 27, 33, 35). Es una alerta de reposición, no un error. Los 4 con stock 0 están inactivos, lo cual es coherente. No se modificó. |
+| **Ids y códigos** | 1 a 35 consecutivos, únicos, y cada código coincide con su id (LIB001 a LIB035). |
+| **ISBN** | Todos de 13 dígitos y sin duplicados. Los de id 6 a 35 son secuenciales (978000000…), coherente con datos simulados. |
+| **Años y precios** | Años entre 1961 y 2024; precios entre 35.000 y 112.000, todos enteros. |
+| **Tipos de datos** | Sin tipos incorrectos: números, textos y booleanos donde corresponde. |
+| **Títulos y autores** | Sin títulos ni autores repetidos. |
+| **Editoriales** | Los 30 registros simulados reutilizan 6 editoriales con nombres tipo "… Demo" o "Simulada". Es repetición esperada en datos de prueba. No se modificó. |
