@@ -1,0 +1,547 @@
+:root {
+  /* Color base (misma paleta de la landing) */
+  --color-bg: #FAF5EC;
+  --color-surface: #FFFDF9;
+  --color-ink: #2B2A28;
+  --color-ink-soft: #5A564F;
+  --color-border: #D9CDB6;
+  --color-secondary: #2F4B3F;
+  --color-primary-dark: #8F3A1B;
+  --color-focus: #1D4F91;
+
+  /* Color por tipo de indicador: acento (borde), fondo del icono, color del icono */
+  --kpi-books-accent: #2F4B3F;
+  --kpi-books-soft: #E3EBE6;
+  --kpi-books-ink: #2F4B3F;
+
+  --kpi-low-accent: #E0A526;
+  --kpi-low-soft: #F8E7BC;
+  --kpi-low-ink: #6B4A00;
+
+  --kpi-worth-accent: #B04A24;
+  --kpi-worth-soft: #F4DDD3;
+  --kpi-worth-ink: #8F3A1B;
+
+  /* Tipografía */
+  --font-heading: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fs-small: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lead: 1.125rem;
+  --fs-title: clamp(1.75rem, 1.4rem + 1.5vw, 2rem);
+  --fs-kpi: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem);
+
+  /* Espaciado */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  /* Radios, sombras y medidas */
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 3px rgba(43, 42, 40, 0.12);
+  --icon-box: 3rem;
+
+  color-scheme: light;
+}
+
+/* 2. BASE Y UTILIDADES ---------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  color: var(--color-ink);
+  background-color: var(--color-bg);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+abbr[title] {
+  text-decoration: none;
+  cursor: help;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.dashboard-main {
+  width: min(100% - 2rem, 75rem);
+  margin-inline: auto;
+  padding-block: var(--space-6);
+}
+
+/* 3. ENCABEZADO DE PÁGINA ------------------------------------------------- */
+.page-header {
+  margin-bottom: var(--space-5);
+}
+
+.page-title {
+  font-family: var(--font-heading);
+  font-size: var(--fs-title);
+  line-height: 1.2;
+  color: var(--color-secondary);
+}
+
+.page-subtitle {
+  margin-top: var(--space-1);
+  font-size: var(--fs-lead);
+  color: var(--color-ink-soft);
+}
+
+/* 4. TARJETAS KPI --------------------------------------------------------- */
+
+/* La sección es el contenedor de consulta: las tarjetas se adaptan al ancho
+   disponible del área principal (con o sin sidebar), no al de la pantalla. */
+.kpi-section {
+  container-type: inline-size;
+  container-name: kpis;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kpi-card {
+  --kpi-accent: var(--kpi-books-accent);
+  --kpi-soft: var(--kpi-books-soft);
+  --kpi-ink: var(--kpi-books-ink);
+
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  height: 100%;
+  padding: var(--space-5);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--kpi-accent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.kpi-card-books {
+  --kpi-accent: var(--kpi-books-accent);
+  --kpi-soft: var(--kpi-books-soft);
+  --kpi-ink: var(--kpi-books-ink);
+}
+
+.kpi-card-low {
+  --kpi-accent: var(--kpi-low-accent);
+  --kpi-soft: var(--kpi-low-soft);
+  --kpi-ink: var(--kpi-low-ink);
+}
+
+.kpi-card-worth {
+  --kpi-accent: var(--kpi-worth-accent);
+  --kpi-soft: var(--kpi-worth-soft);
+  --kpi-ink: var(--kpi-worth-ink);
+}
+
+.kpi-icon {
+  display: inline-flex;
+  flex: 0 0 var(--icon-box);
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-box);
+  height: var(--icon-box);
+  color: var(--kpi-ink);
+  background-color: var(--kpi-soft);
+  border-radius: var(--radius-pill);
+}
+
+.kpi-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.kpi-title {
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-ink-soft);
+}
+
+.kpi-value {
+  font-family: var(--font-heading);
+  font-size: var(--fs-kpi);
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-secondary);
+  overflow-wrap: anywhere;
+}
+
+.kpi-value abbr {
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
+
+.kpi-description {
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+}
+
+/* 5. RESPONSIVE (container queries) --------------------------------------- */
+
+/* Ancho intermedio: dos columnas; la tercera tarjeta ocupa toda la fila */
+@container kpis (min-width: 36rem) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .kpi-grid > li:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Ancho amplio: tres columnas, con el icono sobre el contenido */
+@container kpis (min-width: 54rem) {
+  .kpi-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .kpi-grid > li:last-child {
+    grid-column: auto;
+  }
+
+  .kpi-card {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+}
+
+/* 5b. GRÁFICO ESTADÍSTICO CHART.JS --------------------------------------- */
+.chart-section {
+  margin-top: var(--space-6);
+}
+
+.chart-card {
+  padding: var(--space-5);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.chart-header {
+  margin-bottom: var(--space-4);
+}
+
+.chart-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--fs-lead);
+  color: var(--color-secondary);
+}
+
+.chart-description {
+  margin: var(--space-1) 0 0;
+  font-size: var(--fs-small);
+  color: var(--color-ink-soft);
+}
+
+.chart-canvas-wrapper {
+  position: relative;
+  width: 100%;
+  height: 18rem;
+  max-height: 24rem;
+}
+
+/* 6. TABLA DE LIBROS ------------------------------------------------------ */
+.books-section {
+  container-type: inline-size;
+  container-name: libros;
+  margin-top: var(--space-6);
+}
+
+.section-title {
+  margin-bottom: var(--space-3);
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  line-height: 1.25;
+  color: var(--color-secondary);
+}
+
+.table-hint {
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-small);
+  color: var(--color-ink-soft);
+}
+
+/* El desplazamiento horizontal ocurre aquí, nunca en toda la página */
+.table-scroll {
+  position: relative;
+  overflow-x: auto;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.books-table {
+  width: 100%;
+  min-width: 60rem;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+  text-align: left;
+}
+
+.books-table th,
+.books-table td {
+  padding: var(--space-3);
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.books-table thead th {
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--color-secondary);
+  background-color: #E3EBE6;
+}
+
+.books-table tbody tr:nth-child(odd) {
+  background-color: var(--color-surface);
+}
+
+.books-table tbody tr:nth-child(even) {
+  background-color: #F5EEE0;
+}
+
+.books-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.books-table .cell-num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.cell-code {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink-soft);
+}
+
+.cell-title {
+  font-weight: 600;
+}
+
+/* Badges: el texto acompaña al color */
+.badge {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  border-radius: var(--radius-pill);
+}
+
+.badge-ok  { color: #1E5B2E; background-color: #DCF0DF; }
+.badge-low { color: #6B4A00; background-color: #FBE7A8; }
+.badge-out { color: #9B1C1C; background-color: #FBDDDA; }
+
+/* Botones de acción */
+.actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.btn-action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  background-color: var(--color-surface);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.btn-edit   { color: var(--color-secondary); }
+.btn-delete { color: #9B1C1C; }
+
+.btn-edit:hover   { background-color: #E3EBE6; }
+.btn-delete:hover { background-color: #FBDDDA; }
+
+/* La ayuda solo se muestra cuando la tabla no cabe */
+@container libros (min-width: 60rem) {
+  .table-hint {
+    display: none;
+  }
+}
+
+/* 7. BARRA SUPERIOR Y SIDEBAR --------------------------------------------- */
+:root {
+  --sidebar-width: 16rem;
+  --topbar-height: 4rem;
+  --sidebar-speed: 0.3s;
+}
+
+html { scroll-padding-top: calc(var(--topbar-height) + var(--space-4)); }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: var(--topbar-height);
+  padding-inline: var(--space-4);
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.topbar-brand {
+  font-family: var(--font-heading);
+  font-size: var(--fs-lead);
+  font-weight: 700;
+  color: var(--color-secondary);
+}
+
+/* El botón solo aparece si el JavaScript está activo */
+.sidebar-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--color-secondary);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+/* Sin JavaScript, el menú queda visible encima del contenido */
+.sidebar {
+  padding: var(--space-4);
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.sidebar-menu {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sidebar-link {
+  display: block;
+  padding: var(--space-3);
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--color-ink);
+  border-radius: var(--radius-md);
+}
+
+.sidebar-link:hover,
+.sidebar-link[aria-current="page"] {
+  color: var(--color-secondary);
+  background-color: #E3EBE6;
+}
+
+.sidebar-enhanced .sidebar-toggle { display: inline-flex; }
+
+.sidebar-enhanced .sidebar {
+  position: fixed;
+  top: var(--topbar-height);
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  width: var(--sidebar-width);
+  overflow-y: auto;
+  border-right: 1px solid var(--color-border);
+  border-bottom: 0;
+  transform: translateX(-100%);
+  visibility: hidden;
+}
+
+.sidebar-enhanced .sidebar.is-open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+/* Transición de 0.3 s */
+.sidebar-ready .sidebar {
+  transition: transform var(--sidebar-speed) ease, visibility var(--sidebar-speed);
+}
+
+.sidebar-ready .dashboard-content {
+  transition: margin-left var(--sidebar-speed) ease;
+}
+
+/* Escritorio: el contenido se desplaza para dejar espacio al menú.
+   Móvil: el menú se superpone. (Mismo punto de corte que en sidebar.js) */
+@media (min-width: 48rem) {
+  .sidebar-enhanced .sidebar.is-open ~ .dashboard-content {
+    margin-left: var(--sidebar-width);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .sidebar-enhanced .sidebar.is-open {
+    box-shadow: 0.5rem 0 1.5rem rgba(43, 42, 40, 0.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-ready .sidebar,
+  .sidebar-ready .dashboard-content {
+    transition: none;
+  }
+}
