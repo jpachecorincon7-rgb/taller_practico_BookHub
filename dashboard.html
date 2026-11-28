@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resumen del inventario | Panel de administración de BookHub</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="data/libros.js" defer></script>
+  <script src="js/validacion.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <button type="button" class="sidebar-toggle" data-sidebar-toggle
+            aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menú">
+      <span data-sidebar-icon aria-hidden="true">☰</span>
+    </button>
+    <span class="topbar-brand">BookHub</span>
+  </header>
+
+  <nav class="sidebar" id="sidebar" aria-label="Menú principal">
+    <ul class="sidebar-menu">
+      <li><a class="sidebar-link" href="#contenido-principal" aria-current="page">Resumen del inventario</a></li>
+      <li><a class="sidebar-link" href="#titulo-indicadores">Indicadores</a></li>
+      <li><a class="sidebar-link" href="#titulo-libros">Libros del catálogo</a></li>
+      <li><a class="sidebar-link" href="index.html">Volver a la tienda</a></li>
+    </ul>
+  </nav>
+
+  <div class="dashboard-content">
+  <main class="dashboard-main" id="contenido-principal">
+
+    <header class="page-header">
+      <h1 class="page-title">Resumen del inventario</h1>
+      <p class="page-subtitle">Los indicadores clave de tu catálogo en BookHub.</p>
+    </header>
+
+    <!-- TARJETAS KPI -->
+    <section class="kpi-section" aria-labelledby="titulo-indicadores">
+      <h2 class="visually-hidden" id="titulo-indicadores">Indicadores clave del inventario</h2>
+
+      <ul class="kpi-grid">
+
+        <!-- 1. Libros registrados -->
+        <li>
+          <article class="kpi-card kpi-card-books" aria-labelledby="kpi-libros-titulo">
+            <span class="kpi-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5z"></path>
+                <path d="M4 20.5A2.5 2.5 0 0 0 6.5 22H20v-4"></path>
+              </svg>
+            </span>
+            <div class="kpi-content">
+              <h3 class="kpi-title" id="kpi-libros-titulo">Libros registrados</h3>
+              <p class="kpi-value" data-kpi="libros-registrados">48</p>
+              <p class="kpi-description">Títulos activos en el catálogo.</p>
+            </div>
+          </article>
+        </li>
+
+        <!-- 2. Inventario bajo -->
+        <li>
+          <article class="kpi-card kpi-card-low" aria-labelledby="kpi-bajo-titulo">
+            <span class="kpi-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path>
+                <path d="M12 9v4"></path>
+                <path d="M12 17h.01"></path>
+              </svg>
+            </span>
+            <div class="kpi-content">
+              <h3 class="kpi-title" id="kpi-bajo-titulo">Inventario bajo</h3>
+              <p class="kpi-value" data-kpi="inventario-bajo">7</p>
+              <p class="kpi-description">Títulos con existencias iguales o inferiores al stock mínimo.</p>
+            </div>
+          </article>
+        </li>
+
+        <!-- 3. Valor del inventario -->
+        <li>
+          <article class="kpi-card kpi-card-worth" aria-labelledby="kpi-valor-titulo">
+            <span class="kpi-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M14.8 9.2c-.4-.8-1.4-1.2-2.8-1.2-1.7 0-2.8.8-2.8 2 0 3 5.6 1.2 5.6 4.2 0 1.2-1.1 2-2.8 2-1.4 0-2.5-.5-3-1.4"></path>
+                <path d="M12 6v2"></path>
+                <path d="M12 16v2"></path>
+              </svg>
+            </span>
+            <div class="kpi-content">
+              <h3 class="kpi-title" id="kpi-valor-titulo">Valor del inventario</h3>
+              <p class="kpi-value" data-kpi="valor-inventario">$38.640.000 <abbr title="pesos colombianos">COP</abbr></p>
+              <p class="kpi-description">Suma de precio por cantidad disponible de todos los títulos.</p>
+            </div>
+          </article>
+        </li>
+
+      </ul>
+    </section>
+
+    <!-- GRÁFICO ESTADÍSTICO DE CATEGORÍAS -->
+    <section class="chart-section" aria-labelledby="titulo-grafico-dashboard">
+      <div class="chart-card">
+        <header class="chart-header">
+          <h2 class="chart-title" id="titulo-grafico-dashboard">Cantidad de libros por categoría</h2>
+          <p class="chart-description">Distribución en tiempo real del inventario actual</p>
+        </header>
+        <div class="chart-canvas-wrapper">
+          <canvas id="grafico-categorias" aria-label="Gráfico de barras que muestra la cantidad de libros por categoría" role="img"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABLA DE LIBROS -->
+    <section class="books-section" aria-labelledby="titulo-libros">
+      <div class="catalog-header-bar" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem;">
+        <div>
+          <h2 class="section-title" id="titulo-libros">Libros del catálogo</h2>
+          <p class="table-hint" id="ayuda-tabla">Consulta, filtra y gestiona el inventario en tiempo real.</p>
+        </div>
+        <button type="button" class="button button-primary" id="boton-agregar-libro" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.65rem 1.25rem; background-color: #2F4B3F; color: #FFFDF9; border: none; border-radius: 0.5rem; font-weight: 600; cursor: pointer;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          <span>Agregar libro</span>
+        </button>
+      </div>
+
+      <!-- CONTROLES DE FILTRADO -->
+      <form class="catalog-filters" id="formulario-filtros" role="search" aria-label="Filtros del inventario" onsubmit="event.preventDefault();" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; align-items: end; padding: 1.25rem; margin-bottom: 1.25rem; background-color: #FFFDF9; border: 1px solid #D9CDB6; border-radius: 0.875rem;">
+        <div class="filter-field">
+          <label class="filter-label" for="filtro-busqueda" style="font-size: 0.875rem; font-weight: 600;">Buscar libro</label>
+          <input class="form-input search-input" id="filtro-busqueda" type="search" placeholder="Título, autor, editorial o ISBN…" autocomplete="off" style="width: 100%; padding: 0.6rem 0.8rem; border: 2px solid #8A8378; border-radius: 0.5rem; font-size: 1rem;">
+        </div>
+
+        <div class="filter-field">
+          <label class="filter-label" for="filtro-categoria" style="font-size: 0.875rem; font-weight: 600;">Categoría</label>
+          <select class="form-input form-select" id="filtro-categoria" style="width: 100%; padding: 0.6rem 0.8rem; border: 2px solid #8A8378; border-radius: 0.5rem; font-size: 1rem; background: white;">
+            <option value="">Todas las categorías</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label class="filter-label" for="filtro-editorial" style="font-size: 0.875rem; font-weight: 600;">Editorial</label>
+          <select class="form-input form-select" id="filtro-editorial" style="width: 100%; padding: 0.6rem 0.8rem; border: 2px solid #8A8378; border-radius: 0.5rem; font-size: 1rem; background: white;">
+            <option value="">Todas las editoriales</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label class="filter-label" for="filtro-estado" style="font-size: 0.875rem; font-weight: 600;">Estado de stock</label>
+          <select class="form-input form-select" id="filtro-estado" style="width: 100%; padding: 0.6rem 0.8rem; border: 2px solid #8A8378; border-radius: 0.5rem; font-size: 1rem; background: white;">
+            <option value="">Todos los estados</option>
+            <option value="Disponible">Disponible</option>
+            <option value="Stock bajo">Stock bajo</option>
+            <option value="Agotado">Agotado</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <button type="button" class="button button-secondary" id="boton-limpiar-filtros" style="width: 100%; padding: 0.6rem 1rem; border: 2px solid #2F4B3F; background: transparent; color: #2F4B3F; border-radius: 0.5rem; font-weight: 600; cursor: pointer;">
+            Limpiar filtros
+          </button>
+        </div>
+      </form>
+
+      <!-- Resumen de conteo -->
+      <p class="catalog-summary" id="resumen-catalogo" role="status" style="margin-bottom: 1rem; font-size: 0.875rem; color: #5A564F;"></p>
+
+      <div class="table-scroll" role="region" aria-labelledby="titulo-libros" aria-describedby="ayuda-tabla" tabindex="0">
+        <table class="books-table">
+          <caption class="visually-hidden">Libros de ejemplo con su categoría, precio, existencias, autor, estado y acciones</caption>
+          <thead>
+            <tr>
+              <th scope="col">Código</th>
+              <th scope="col">Libro</th>
+              <th scope="col">Categoría</th>
+              <th scope="col" class="cell-num">Precio <abbr title="pesos colombianos">COP</abbr></th>
+              <th scope="col" class="cell-num">Stock</th>
+              <th scope="col">Autor</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cell-code">LIB001</td>
+              <th scope="row" class="cell-title">Cien años de soledad</th>
+              <td>Literatura</td>
+              <td class="cell-num">$55.000</td>
+              <td class="cell-num">18</td>
+              <td>Gabriel García Márquez</td>
+              <td><span class="badge badge-ok">Disponible</span></td>
+              <td>
+                <div class="actions">
+                  <button type="button" class="btn-action btn-edit" aria-label="Editar Cien años de soledad">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>
+                    Editar
+                  </button>
+                  <button type="button" class="btn-action btn-delete" aria-label="Eliminar Cien años de soledad">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v5M14 11v5"></path></svg>
+                    Eliminar
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cell-code">LIB002</td>
+              <th scope="row" class="cell-title">Clean Code</th>
+              <td>Ciencia y tecnología</td>
+              <td class="cell-num">$120.000</td>
+              <td class="cell-num">4</td>
+              <td>Robert C. Martin</td>
+              <td><span class="badge badge-low">Stock bajo</span></td>
+              <td>
+                <div class="actions">
+                  <button type="button" class="btn-action btn-edit" aria-label="Editar Clean Code">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>
+                    Editar
+                  </button>
+                  <button type="button" class="btn-action btn-delete" aria-label="Eliminar Clean Code">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v5M14 11v5"></path></svg>
+                    Eliminar
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cell-code">LIB003</td>
+              <th scope="row" class="cell-title">El principito</th>
+              <td>Infantil y juvenil</td>
+              <td class="cell-num">$32.000</td>
+              <td class="cell-num">24</td>
+              <td>Antoine de Saint-Exupéry</td>
+              <td><span class="badge badge-ok">Disponible</span></td>
+              <td>
+                <div class="actions">
+                  <button type="button" class="btn-action btn-edit" aria-label="Editar El principito">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>
+                    Editar
+                  </button>
+                  <button type="button" class="btn-action btn-delete" aria-label="Eliminar El principito">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v5M14 11v5"></path></svg>
+                    Eliminar
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cell-code">LIB004</td>
+              <th scope="row" class="cell-title">Sapiens</th>
+              <td>Historia</td>
+              <td class="cell-num">$89.000</td>
+              <td class="cell-num">0</td>
+              <td>Yuval Noah Harari</td>
+              <td><span class="badge badge-out">Agotado</span></td>
+              <td>
+                <div class="actions">
+                  <button type="button" class="btn-action btn-edit" aria-label="Editar Sapiens">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>
+                    Editar
+                  </button>
+                  <button type="button" class="btn-action btn-delete" aria-label="Eliminar Sapiens">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v5M14 11v5"></path></svg>
+                    Eliminar
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cell-code">LIB005</td>
+              <th scope="row" class="cell-title">Hábitos atómicos</th>
+              <td>Desarrollo personal</td>
+              <td class="cell-num">$75.000</td>
+              <td class="cell-num">40</td>
+              <td>James Clear</td>
+              <td><span class="badge badge-ok">Disponible</span></td>
+              <td>
+                <div class="actions">
+                  <button type="button" class="btn-action btn-edit" aria-label="Editar Hábitos atómicos">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>
+                    Editar
+                  </button>
+                  <button type="button" class="btn-action btn-delete" aria-label="Eliminar Hábitos atómicos">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v5M14 11v5"></path></svg>
+                    Eliminar
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MODAL FORMULARIO DE LIBRO (CREAR Y EDITAR) -->
+    <dialog class="modal-dialog" id="modal-libro" aria-labelledby="modal-titulo" style="border: none; border-radius: 1.25rem; padding: 0; max-width: 44rem; width: calc(100% - 2rem); background-color: #FFFDF9; box-shadow: 0 20px 45px rgba(43, 42, 40, 0.3); margin: auto;">
+      <div class="modal-content" style="padding: 2rem; max-height: 90vh; overflow-y: auto;">
+        <header class="modal-header" style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #D9CDB6;">
+          <h2 class="modal-title" id="modal-titulo" style="margin: 0; font-family: var(--font-heading); font-size: 1.75rem; color: #2F4B3F;">Agregar libro</h2>
+          <button type="button" class="modal-close" id="boton-cerrar-modal" aria-label="Cerrar modal" style="display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; border: none; background: transparent; font-size: 1.75rem; color: #5A564F; cursor: pointer;">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </header>
+
+        <form class="modal-form" id="formulario-libro" novalidate>
+          <input type="hidden" id="libro-id" name="id">
+
+          <!-- Aviso de errores generales -->
+          <div class="form-alert" id="alerta-formulario-libro" role="alert" hidden style="margin-bottom: 1rem; padding: 0.75rem 1rem; font-size: 0.875rem; font-weight: 600; color: #A32A1F; background-color: #F8E3E0; border: 1px solid #A32A1F; border-radius: 0.5rem;"></div>
+
+          <div class="form-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem;">
+            <!-- Título -->
+            <div class="form-field form-field-full" style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 0.25rem;">
+              <label class="form-label" for="libro-titulo" style="font-weight: 600; font-size: 0.875rem;">Título del libro <span class="form-required" style="color: #A32A1F;">*</span></label>
+              <input class="form-input" id="libro-titulo" name="titulo" type="text" required placeholder="Ej.: Cien años de soledad" autocomplete="off" style="padding: 0.6rem 0.8rem; border: 2px solid #8A8378; border-radius: 0.5rem; font-size: 1rem;">
+              <p class="field-error" id="error-libro-titulo" aria-live="polite" style="margin: 0.25rem 0 0; font-size: 0.875rem; color: #A32A1F; display: none;"></p>
+            </div>
+
+            <!-- Autor -->
+            <div class="form-field" style="display: flex; flex-direction: column; gap: 0.25rem;">
+              <label class="form-label" for="libro-autor" style="font-weight: 600; font-size: 0.875rem;">Autor <span class="form-required" style="color: #A32A1F;">*</span></label>
+              <input class="form-input" id="libro-autor" name="autor" type="text" required placeholder="Ej.: Gabriel García Márquez" autocomplete="off" style="padding: 0.6rem 0.8rem; border: 2px solid #8A8378; border-radius: 0.5rem; font-size: 1rem;">
+              <p class="field-error" id="error-libro-autor" aria-live="polite" style="margin: 0.25rem 0 0; font-size: 0.875rem; color: #A32A1F; display: none;"></p>
+            </div>
+
+            <!-- Editorial -->
+            <div class="form-field" style="display: flex; flex-direction: column; gap: 0.25rem;">
+              <label class="form-label" for="libro-editorial" style="font-weight: 600; font-size: 0.875rem;">Editorial <span class="form-required" style="color: #A32A1F;">*</span></label>
+              <input class="form-input" id="libro-editorial" name="editorial" type="text" required placeholder="Ej.: Random House" autocomplete="off" style="padding: 0.6rem 0.8rem; border: 2px solid #8A8378; border-radius: 0.5rem; font-size: 1rem;">
+              <p class="field-error" id="error-libro-editorial" aria-live="polite" style="margin: 0.25rem 0 0; font-size: 0.875rem; color: #A32A1F; display: none;"></p>
+            </div>
+
+            <!-- Categoría -->
+            <div class="form-field" style="display: flex; flex-direction: column; gap: 0.25rem;">
+              <label class="form-label" for="libro-categoria" style="font-weight: 600; font-size: 0.875rem;">Categoría <span class="form-required" style="color: #A32A1F;">*</span></label>
+              <select class="form-input form-select" id="libro-categoria" name="categoria" required style="padding: 0.6rem 0.8rem; border: 2px solid #8A8378; border-radius: 0.5rem; font-size: 1rem; background: white;">
+                <option value="">Selecciona una categoría</option>
+              </select>
+              <p class="field-error" id="error-libro-categoria" aria-live="polite" style="margin: 0.25rem 0 0; font-size: 0.875rem; color: #A32A1F; display: none;"></p>
+            </div>
+
+            <!-- Año de publicación -->
+            <div class="form-field" style="display: flex; flex-direction: column; gap: 0.25rem;">
+              <label class="form-label" for="libro-anio" style="font-weight: 600; font-size: 0.875rem;">Año de publicación <span class="form-required" style="color: #A32A1F;">*</span></label>
+              <input class="form-input" id="libro-anio" name="anioPublicacion" type="number" min="1450" max="2026" required placeholder="Ej.: 1967" style="padding: 0.6rem 0.8rem; border: 2px solid #8A8378; border-radius: 0.5rem; font-size: 1rem;">
+              <p class="field-error" id="error-libro-anio" aria-live="polite" style="margin: 0.25rem 0 0; font-size: 0.875rem; color: #A32A1F; display: none;"></p>
+            </div>
+
+            <!-- ISBN -->
+            <div class="form-field" style="display: flex; flex-direction: column; gap: 0.25rem;">
+              <label class="form-label" for="libro-isbn" style="font-weight: 600; font-size: 0.875rem;">ISBN (13 dígitos) <span class="form-required" style="color: #A32A1F;">*</span></label>
+              <input class="form-input" id="libro-isbn" name="isbn" type="text" maxlength="13" required placeholder="Ej.: 9789584242181" style="padding: 0.6rem 0.8rem; border: 2px solid #8A8378; border-radius: 0.5rem; font-size: 1rem;">
+              <p class="field-error" id="error-libro-isbn" aria-live="polite" style="margin: 0.25rem 0 0; font-size: 0.875rem; color: #A32A1F; display: none;"></p>
+            </div>
+
+            <!-- Precio en COP -->
+            <div class="form-field" style="display: flex; flex-direction: column; gap: 0.25rem;">
+              <label class="form-label" for="libro-precio" style="font-weight: 600; font-size: 0.875rem;">Precio en COP ($) <span class="form-required" style="color: #A32A1F;">*</span></label>
+              <input class="form-input" id="libro-precio" name="precio" type="number" min="1" step="1" required placeholder="Ej.: 55000" style="padding: 0.6rem 0.8rem; border: 2px solid #8A8378; border-radius: 0.5rem; font-size: 1rem;">
+              <p class="field-error" id="error-libro-precio" aria-live="polite" style="margin: 0.25rem 0 0; font-size: 0.875rem; color: #A32A1F; display: none;"></p>
+            </div>
+
+            <!-- Stock disponible -->
+            <div class="form-field" style="display: flex; flex-direction: column; gap: 0.25rem;">
+              <label class="form-label" for="libro-stock" style="font-weight: 600; font-size: 0.875rem;">Stock disponible <span class="form-required" style="color: #A32A1F;">*</span></label>
+              <input class="form-input" id="libro-stock" name="stock" type="number" min="0" step="1" required placeholder="Ej.: 15" style="padding: 0.6rem 0.8rem; border: 2px solid #8A8378; border-radius: 0.5rem; font-size: 1rem;">
+              <p class="field-error" id="error-libro-stock" aria-live="polite" style="margin: 0.25rem 0 0; font-size: 0.875rem; color: #A32A1F; display: none;"></p>
+            </div>
+
+            <!-- Stock mínimo -->
+            <div class="form-field" style="display: flex; flex-direction: column; gap: 0.25rem;">
+              <label class="form-label" for="libro-stock-minimo" style="font-weight: 600; font-size: 0.875rem;">Stock mínimo <span class="form-required" style="color: #A32A1F;">*</span></label>
+              <input class="form-input" id="libro-stock-minimo" name="stockMinimo" type="number" min="0" step="1" required placeholder="Ej.: 5" style="padding: 0.6rem 0.8rem; border: 2px solid #8A8378; border-radius: 0.5rem; font-size: 1rem;">
+              <p class="field-error" id="error-libro-stock-minimo" aria-live="polite" style="margin: 0.25rem 0 0; font-size: 0.875rem; color: #A32A1F; display: none;"></p>
+            </div>
+
+            <!-- Código interno (opcional) -->
+            <div class="form-field" style="display: flex; flex-direction: column; gap: 0.25rem;">
+              <label class="form-label" for="libro-codigo" style="font-weight: 600; font-size: 0.875rem;">Código (LIB + 3 dígitos)</label>
+              <input class="form-input" id="libro-codigo" name="codigo" type="text" maxlength="6" placeholder="Auto si se deja vacío" style="padding: 0.6rem 0.8rem; border: 2px solid #8A8378; border-radius: 0.5rem; font-size: 1rem;">
+              <p class="field-error" id="error-libro-codigo" aria-live="polite" style="margin: 0.25rem 0 0; font-size: 0.875rem; color: #A32A1F; display: none;"></p>
+            </div>
+          </div>
+
+          <div class="modal-actions" style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #D9CDB6;">
+            <button type="button" class="button button-secondary" id="boton-cancelar-modal" style="padding: 0.65rem 1.25rem; border: 2px solid #2F4B3F; background: transparent; color: #2F4B3F; border-radius: 0.5rem; font-weight: 600; cursor: pointer;">Cancelar</button>
+            <button type="submit" class="button button-primary" id="boton-guardar-libro" style="padding: 0.65rem 1.25rem; background-color: #2F4B3F; color: #FFFDF9; border: none; border-radius: 0.5rem; font-weight: 600; cursor: pointer;">Guardar libro</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+  </main>
+  </div>
+
+</body>
+</html>
